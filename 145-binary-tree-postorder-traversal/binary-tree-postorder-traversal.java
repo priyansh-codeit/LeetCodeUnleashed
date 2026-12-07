@@ -10,5 +10,5 @@ void dfs(TreeNode n,List<Integer> res) {
     dfs(n.left,res);
     dfs(n.right,res);
     res.add(n.val);
-}
+    }
 }

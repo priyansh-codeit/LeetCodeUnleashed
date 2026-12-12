@@ -1,26 +1,26 @@
 class Solution {
     public int islandPerimeter(int[][] grid) {
-        int ans=0;
-        for(int i=0;i<grid.length;i++){
-            for(int j=0;j<grid[0].length;j++){
+        int perimeter=0;
+        int m=grid.length;
+        int n=grid[0].length;
+
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+
                 if(grid[i][j]==1){
-                    int count=0;
-                    if(i-1>=0 && grid[i-1][j]==1){
-                        count++;
+                    perimeter+=4;
+
+                    if(i>0 && grid[i-1][j]==1){
+                        perimeter-=2;
                     }
-                    if(j-1>=0 && grid[i][j-1]==1){
-                        count++;
+
+                    if(j>0 && grid[i][j-1]==1){
+                        perimeter-=2;
                     }
-                    if(i+1<grid.length && grid[i+1][j]==1){
-                        count++;
-                    }
-                    if(j+1<grid[0].length && grid[i][j+1]==1){
-                        count++;
-                    }
-                    ans+=4-count;
                 }
             }
         }
-        return ans;
+
+        return perimeter;
     }
 }

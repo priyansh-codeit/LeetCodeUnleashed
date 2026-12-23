@@ -1,15 +1,12 @@
 class Solution{
     public long appealSum(String s){
-        int n=s.length();
-        long ans=0;
-        for(char ch='a';ch<='z';ch++){
-            int last=-1;
-            for(int i=0;i<n;i++){
-                if(s.charAt(i)==ch){
-                    ans+=(long)(i-last)*(n-i);
-                    last=i;
-                }
-            }
+        int a[]=new int[26];
+        long ans=0,cnt=0;
+        for(int i=0;i<s.length();i++){
+            int idx=s.charAt(i)-'a';
+            cnt+=i+1-a[idx];
+            a[idx]=i+1;
+            ans+=cnt;
         }
         return ans;
     }

@@ -1,15 +1,26 @@
 class Solution {
     public int flipLights(int n,int presses){
-        if(presses==0)
-            return 1;
-        if(n==1)
-            return 2;
-        if(n==2)
-            return presses==1?3:4;
-        if(presses==1)
-            return 4;
-        if(presses==2)
-            return 7;
-        return 8;
+        int seen=0;
+        n=Math.min(n,3);
+        for(int i=0;i<16;i++){
+            int cnt=Integer.bitCount(i);
+            if(cnt>presses||(presses-cnt)%2!=0)
+                continue;
+            int state=0;
+            for(int j=1;j<=n;j++){
+                int bulb=1;
+                if((i&1)!=0)
+                    bulb^=1;
+                if((i&2)!=0&&j%2==0)
+                    bulb^=1;
+                if((i&4)!=0&&j%2==1)
+                    bulb^=1;
+                if((i&8)!=0&&j%3==1)
+                    bulb^=1;
+                state|=bulb<<(j-1);
+            }
+            seen|=1<<state;
+        }
+        return Integer.bitCount(seen);
     }
 }
